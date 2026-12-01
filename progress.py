@@ -1,3 +1,4 @@
+import math
 from datetime import date
 
 class ProgressTracker:
@@ -10,7 +11,7 @@ class ProgressTracker:
 
         if not client_id:
             raise ValueError("Client ID is required.")
-        if weight <= 0:
+        if not math.isfinite(weight) or weight <= 0:
             raise ValueError("Weight must be above zero.")
 
         entry = {
